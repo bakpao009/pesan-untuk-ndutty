@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Message For You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe4ed, #fff0f5, #fce4ec);
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #754858;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    color: #f3a5bb;
+    opacity: .5;
+    animation: float 6s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0); }
+    100% { transform: translateY(-10vh) rotate(360deg); }
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid white;
+    border-radius: 25px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(202,120,150,.15);
+    position: relative;
+    z-index: 2;
+}
+
+.top {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c17b94;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 75px;
+    height: 75px;
+    background: #ffe0e9;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    border: 3px solid white;
+    box-shadow: 0 4px 15px #f5d0dc;
+}
+
+h1 {
+    font-size: 23px;
+    margin: 15px 0 7px;
+    color: #a95777;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #ae8796;
+    margin-bottom: 22px;
+}
+
+.notification {
+    background: #fff3f7;
+    border-radius: 15px;
+    padding: 17px;
+    text-align: left;
+    margin-bottom: 20px;
+    border: 1px solid #f8dce6;
+}
+
+.notification small {
+    color: #c17b94;
+    font-size: 11px;
+}
+
+.notification p {
+    font-size: 14px;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg,#e9a0b8,#d77f9f);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e9c2d0;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+#message {
+    display: none;
+    text-align: left;
+    margin-top: 25px;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f5dce5;
+}
+
+.chat-avatar {
+    background: #ffe3eb;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.chat-header strong {
+    font-size: 14px;
+}
+
+.online {
+    font-size: 10px;
+    color: #80b68a;
+    margin-top: 3px;
+}
+
+.date {
+    text-align: center;
+    font-size: 10px;
+    color: #b994a2;
+    margin: 18px 0;
+}
+
+.bubble {
+    background: #fff0f5;
+    padding: 17px;
+    border-radius: 5px 18px 18px 18px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #775362;
+    white-space: pre-line;
+}
+
+.signature {
+    text-align: center;
+    color: #c16d8d;
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.footer {
+    font-size: 11px;
+    color: #c49aaa;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+    <div class="top">♡ A SPECIAL DELIVERY ♡</div>
+
+    <div class="avatar">💌</div>
+
+    <h1>Hey, ndutty!</h1>
+
+    <p class="subtitle">
+        Someone has a little something to tell you...
+    </p>
+
+    <div class="notification">
+        <small>NEW MESSAGE • JUST FOR YOU</small>
+        <p>💗 You received a special letter!</p>
+        <small>From someone who loves you.</small>
+    </div>
+
+    <button id="openBtn" onclick="openMessage()">
+        Open your message ♡
+    </button>
+
+    <div id="message">
+
+        <div class="chat-header">
+            <div class="chat-avatar">🤍</div>
+            <div>
+                <strong>Someone special</strong>
+                <div class="online">● online</div>
+            </div>
+        </div>
+
+        <div class="date">30 DECEMBER 2026 · A LITTLE LOVE NOTE</div>
+
+        <div class="bubble" id="letter"></div>
+
+        <div class="signature">
+            With love, always. ♡
+            <br><br>
+            I love you, ndutt. ❤️
+        </div>
+
+    </div>
+
+    <div class="footer">
+        made with love, especially for you ♡
+    </div>
+
+</div>
+
+<script>
+
+const text = `Untuk ndutty, terima kasih sudah menjadi bagian paling berarti dalam perjalanan tahun ini. Kalau boleh jujur, aku ngga pernah membayangkan kalau perjalanan kita akan dipenuhi begitu banyak cerita, mulai dari hal - hal kecil yang membuat kita tertawa, momen sederhana yang selalu ingin diulang, sampai berbagai masalah dan rintangan yang terkadang menguji kesabaran kita berdua. Aku tahu, selama kita bersama, ngga setiap hari akan terasa indah. Ada kalanya kita berbeda pendapat, saling salah paham, kecewa satu sama lain, bahkan mungkin pernah merasa lelah dengan keadaan yang sedang kita hadapi. Tapi dari semua hal itu, ada satu hal yang selalu ingin aku syukuri, yaitu karena sampai hari ini aku masih punya kamu untuk berbagi cerita, melewati hari, dan menjalani semuanya bersama.
+
+Ndutt, terima kasih karena sudah bertahan sejauh ini. Terima kasih karena masih mau memahami aku dengan segala kekurangan yang mungkin terkadang sulit untuk dimengerti. Terima kasih sudah memberikan waktu, perhatian, kesabaran, dan kasih sayang yang mungkin ngga selalu bisa aku balas dengan cara yang sama. Aku sadar bahwa aku bukan pasangan yang sempurna. Masih banyak hal dari diriku yang perlu diperbaiki, masih ada perkataan yang mungkin tanpa sadar menyakiti kamu, sikap yang terkadang membuat kamu kecewa, dan banyak hal yang mungkin belum bisa aku lakukan sebagaimana mestinya. Untuk semua itu, aku minta maaf. Aku ngga ingin menjadikan kekuranganku sebagai alasan untuk terus mengulang kesalahan yang sama. Aku ingin terus belajar menjadi seseorang yang lebih baik, bukan hanya untuk diriku sendiri, tetapi juga untuk hubungan yang sedang kita bangun bersama.
+
+Aku juga ingin kamu tahu kalau kehadiranmu selama ini bukan sesuatu yang pernah aku anggap biasa saja. Justru dari kamu, aku belajar bahwa hubungan bukan hanya tentang dua orang yang saling menyayangi ketika semuanya terasa mudah, tetapi juga tentang dua orang yang mau saling mengerti ketika keadaan sedang sulit. Tentang bagaimana kita belajar menurunkan ego, mengesampingkan keinginan untuk selalu merasa benar, saling mendengarkan, dan berusaha menemukan jalan keluar tanpa harus saling menyalahkan. Mungkin kita masih sering melakukan kesalahan, mungkin cara kita menyelesaikan masalah juga belum selalu benar, tetapi aku berharap kita ngga pernah berhenti untuk belajar dan memperbaiki semuanya.
+
+Kalau mengingat kembali perjalanan kita selama tahun ini, rasanya ada begitu banyak hal yang sudah kita lewati. Ada hari ketika kita begitu bahagia, ada hari ketika kita hanya ingin menghabiskan waktu bersama, ada percakapan panjang yang membuat kita semakin mengenal satu sama lain, dan ada juga hari-hari ketika keadaan terasa begitu berat. Namun, dari sekian banyak cerita itu, aku ngga ingin hanya mengingat bagian yang menyenangkan saja. Aku juga ingin menghargai setiap proses yang sudah kita lalui, termasuk hari-hari sulit yang mengajarkan kita arti kesabaran, ketulusan, dan kesediaan untuk tetap saling memahami.
+
+Ndutt, aku nggak tahu apa saja yang sudah kamu rasakan selama menjalani hubungan ini denganku. Mungkin ada banyak hal yang kamu pendam sendiri, ada perasaan yang belum sempat kamu ceritakan, atau ada beberapa keadaan yang sebenarnya membuat kamu lelah tetapi tetap kamu usahakan. Kalau memang ada hal seperti itu, aku harap ke depannya kamu nggak merasa harus menghadapi semuanya sendirian. Aku ingin menjadi seseorang yang bisa kamu ajak bercerita tanpa takut dihakimi, seseorang yang bisa mendengarkan keluh kesahmu, dan seseorang yang bisa kamu percaya ketika dunia sedang terasa nggak baik-baik saja. Aku ingin kita sama-sama punya ruang untuk menjadi diri sendiri tanpa harus takut dianggap merepotkan satu sama lain.
+
+Memasuki tahun yang baru, aku nggak ingin menjanjikan sesuatu yang terlalu muluk. Aku tahu bahwa perjalanan ke depan mungkin masih akan menghadirkan banyak hal yang belum kita ketahui. Akan ada tantangan baru, kesibukan masing-masing, perbedaan pendapat, dan mungkin masalah yang belum pernah kita hadapi sebelumnya. Tapi aku berharap, apa pun yang datang nanti, kita bisa menghadapinya dengan lebih dewasa. Aku ingin kita lebih banyak berbicara daripada mendiamkan, lebih banyak memahami daripada menghakimi, lebih banyak menghargai daripada menuntut, dan lebih sering mengingat alasan mengapa kita memilih untuk bersama sejak awal.
+
+Aku berharap tahun depan menjadi tahun yang lebih baik untuk kamu, untuk aku, dan tentunya untuk kita. Semoga segala hal yang sedang kamu perjuangkan diberikan kemudahan, semoga impian-impianmu satu per satu bisa terwujud, semoga kamu selalu diberikan kesehatan dan kebahagiaan, serta semoga ada banyak alasan baru untuk kamu tersenyum setiap harinya. Aku ingin melihat kamu tumbuh menjadi seseorang yang semakin bahagia dengan hidupmu, semakin dekat dengan hal-hal yang kamu impikan, dan selalu merasa bahwa dirimu pantas mendapatkan banyak hal baik.
+
+Terakhir, aku cuma ingin bilang bahwa aku bersyukur bisa melewati tahun ini bersamamu. Terima kasih sudah hadir, sudah menemani, sudah menyayangi, dan sudah menjadi bagian dari begitu banyak cerita dalam hidupku. Maaf kalau selama ini aku belum selalu bisa menjadi tempat ternyaman untuk kamu pulang. Aku masih punya banyak hal untuk dipelajari dan diperbaiki, tetapi aku ingin terus mengusahakannya. Semoga setelah semua yang sudah kita lewati, kita nggak hanya menjadi dua orang yang punya banyak kenangan, tetapi juga dua orang yang semakin mengerti bagaimana caranya saling menjaga dan menghargai. Aku nggak meminta hubungan yang selalu sempurna, aku hanya berharap kita punya hati yang cukup besar untuk saling memaafkan, kemauan untuk terus memperbaiki diri, dan alasan yang cukup kuat untuk tetap mengusahakan hubungan ini. Terima kasih untuk tahun ini, ndutt. Kalau ada satu hal yang ingin aku bawa dari tahun ini ke tahun-tahun berikutnya, itu adalah kamu dan semua cerita yang sudah kita bangun bersama. Semoga masih ada banyak tahun, banyak cerita, banyak tempat yang bisa kita kunjungi, banyak hal sederhana yang bisa kita lakukan, dan banyak kebahagiaan yang bisa kita rayakan berdua. I love you, ndutt. ❤️`;
+
+function openMessage() {
+    document.getElementById("openBtn").style.display = "none";
+    document.querySelector(".notification").style.display = "none";
+    document.getElementById("message").style.display = "block";
+
+    const letter = document.getElementById("letter");
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            letter.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, 8);
+        }
+    }
+
+    type();
+}
+
+for (let i = 0; i < 15; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 6 + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.getElementById("hearts").appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
